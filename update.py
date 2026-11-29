@@ -47,7 +47,11 @@ for relaxed in (False,True):
   try:
    title=translator.translate(a['japanese'])
    if not title or title==a['japanese']: continue
-   item=dict(a,id=key,title=title,summary='',added=now.isoformat(),slot=slot)
+   summary=''
+   if a.get('raw'):
+    try: summary=translator.translate(a['raw']) or ''
+    except Exception as exc: print('summary translation failed',exc,flush=True)
+   item=dict(a,id=key,title=title,summary=summary,added=now.isoformat(),slot=slot)
    item.pop('raw',None); item.pop('rank_score',None)
    added.append(item); seen.add(key); seen_urls.add(a['url'])
    publisher_counts[a['source']]=publisher_counts.get(a['source'],0)+1
