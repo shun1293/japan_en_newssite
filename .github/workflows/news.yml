@@ -16,17 +16,23 @@ concurrency: news-update
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install dependencies
-        run: pip install feedparser requests deep-translator
+        run: |
+          python -m pip install 'torch>=2.6' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install feedparser requests 'transformers>=4.51,<5' sentencepiece sacremoses
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: marian-ja-en-v1
       - name: Retrieve and translate news
         continue-on-error: true
-        timeout-minutes: 4
+        timeout-minutes: 10
         run: python -u update.py
       - name: Save news archive
         continue-on-error: true
