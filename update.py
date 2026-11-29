@@ -35,14 +35,14 @@ for a in old:
  if a.get('slot')==slot and a.get('source') in preferred:
   publisher_counts[a['source']]=publisher_counts.get(a['source'],0)+1
   category_counts[a['category']]=category_counts.get(a['category'],0)+1
-quota={'Entertainment':5,'Trending':3,'Business':2,'Technology':2,'Culture':2}
+quota={'Entertainment':7,'Trending':3,'Business':2,'Technology':2,'Culture':2}
 candidates=collect_publishers() if remaining else []
 for relaxed in (False,True):
  for a in candidates:
   if len(added)>=remaining: break
   key=hashlib.sha256(a['japanese'].encode()).hexdigest()[:20]
   if key in seen or a['url'] in seen_urls: continue
-  if publisher_counts.get(a['source'],0)>=(3 if relaxed else 2): continue
+  if publisher_counts.get(a['source'],0)>=(4 if a.get('comedy') else (3 if relaxed else 2)): continue
   if not relaxed and category_counts.get(a['category'],0)>=quota.get(a['category'],2): continue
   try:
    title=translator.translate(a['japanese'])
