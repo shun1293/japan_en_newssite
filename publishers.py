@@ -67,7 +67,12 @@ def collect_one(spec):
                     if len(title)<12 and img: title=norm(img.get('alt'))
                     if len(title)<12 or not re.search(r'[ぁ-んァ-ン一-龯]',title): continue
                     if re.match(r'^(PR|ＰＲ|広告|Sponsored)[\s:：】　]',title,re.I): continue
-                    if url in out: continue
+                    if url in out:
+                        if 'ranking' in page:
+                            out[url]['featured']=True
+                            out[url]['prominence']=max(out[url]['prominence'],72)
+                            out[url]['rank_score']=max(out[url]['rank_score'],72+affinity(title,out[url]['category']))
+                        continue
                     rank+=1
                     context=' '.join(str(p.get('class',''))+' '+str(p.get('id','')) for p in list(a.parents)[:4] if getattr(p,'name',None))
                     if re.search(r'sponsor|advertisement|(?:^|[ _-])pr(?:[ _-]|$)',context,re.I): continue
@@ -79,8 +84,10 @@ def collect_one(spec):
                         for attr in ('data-src','data-lazy-src','data-original','src'):
                             v=img.get(attr)
                             if v and usable(urljoin(response.url,v)): thumb=urljoin(response.url,v); break
+                    desc=a.select_one('[class*="description"],[class*="summary"],[class*="excerpt"]')
+                    raw=norm(desc.get_text(' ',strip=True))[:300] if desc else ''
                     cat=classify(title,default)
-                    out[url]=dict(japanese=title[:450],url=url,source=name,category=cat,thumbnail=thumb,raw='',prominence=round(score,1),featured=featured,rank_score=score+affinity(title,cat))
+                    out[url]=dict(japanese=title[:450],url=url,source=name,category=cat,thumbnail=thumb,raw=raw,prominence=round(score,1),featured=featured,rank_score=score+affinity(title,cat))
                     if rank>=35: break
                 print(name,page,len(out),'candidates',flush=True)
             except Exception as e: print(name,page,str(e),flush=True)
