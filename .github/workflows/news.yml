@@ -8,6 +8,7 @@ on:
       - '.github/workflows/news.yml'
       - 'update.py'
       - 'index.html'
+      - 'thumbnails.py'
 permissions:
   contents: write
   pages: write
@@ -38,8 +39,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: python -u update.py
+      - name: Retrieve publisher thumbnails
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 -u thumbnails.py
       - name: Save news archive
-        if: ${{ !startsWith(github.event.head_commit.message || '', 'Publish first edition') }}
         continue-on-error: true
         run: |
           git config user.name news-bot
