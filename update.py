@@ -2,6 +2,7 @@ import json, datetime as dt, hashlib, time, re, html
 from pathlib import Path
 from urllib.parse import urlencode
 import concurrent.futures
+from thumbnails import rss_image
 import feedparser, requests
 import torch
 from transformers import MarianMTModel, MarianTokenizer
@@ -45,7 +46,7 @@ for batch in batches:
    key=hashlib.sha256(e.title.encode()).hexdigest()[:20]
    if key in seen: continue
    raw=html.unescape(re.sub('<[^>]+>',' ',e.get('summary',''))).strip() if 'yahoo' in url else ''
-   candidates.append(dict(id=key,japanese=e.title,url=e.link,category=cat,source=e.get('source',{}).get('title','Yahoo! Japan' if 'yahoo' in url else 'Google News'),raw=raw[:500],added=now.isoformat(),slot=slot))
+   candidates.append(dict(id=key,japanese=e.title,url=e.link,category=cat,source=e.get('source',{}).get('title','Yahoo! Japan' if 'yahoo' in url else 'Google News'),raw=raw[:500],thumbnail=rss_image(e,e.link),added=now.isoformat(),slot=slot))
    seen.add(key)
 translator=LocalTranslator(); added=[]
 quota={'Entertainment':4,'Trending':2,'Business':1,'Technology':1,'Culture':2}
