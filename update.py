@@ -1,5 +1,7 @@
 import json, datetime as dt, hashlib, time, re, html
 from pathlib import Path
+from urllib.parse import urlencode
+import concurrent.futures
 import feedparser, requests
 from deep_translator import GoogleTranslator
 now=dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
@@ -8,17 +10,28 @@ old=[a for a in json.loads(path.read_text()) if dt.datetime.fromisoformat(a['add
 slot=now.date().isoformat()+'-'+str(max([h for h in (4,11,16) if h<=now.hour],default=0))
 if now.hour<4: slot=(now.date()-dt.timedelta(days=1)).isoformat()+'-16'
 feeds={'Entertainment':'https://news.yahoo.co.jp/rss/topics/entertainment.xml','Trending':'https://news.yahoo.co.jp/rss/topics/domestic.xml','Business':'https://news.yahoo.co.jp/rss/topics/business.xml','Technology':'https://news.yahoo.co.jp/rss/topics/it.xml','Culture':'https://news.google.com/rss/search?q=工芸+OR+文化+OR+音楽+when:1d&hl=ja&gl=JP&ceid=JP:ja'}
-seen={a['id'] for a in old}; candidates=[]
-for cat,url in feeds.items():
+queries={'Entertainment':'芸能 OR エンタメ OR 芸能人','Trending':'話題 OR トレンド OR SNS','Business':'企業 OR ビジネス','Technology':'AI OR テクノロジー','Culture':'工芸 OR 文化 OR 音楽'}
+sources=list(feeds.items())+[(cat,'https://news.google.com/rss/search?'+urlencode({'q':q+' when:1d','hl':'ja','gl':'JP','ceid':'JP:ja'})) for cat,q in queries.items()]
+def collect(item):
+ cat,url=item
+ results=[]
  try:
-  r=requests.get(url,timeout=20); r.raise_for_status()
-  for e in feedparser.parse(r.content).entries[:35]:
+  r=requests.get(url,timeout=12,headers={'User-Agent':'Mozilla/5.0'});r.raise_for_status()
+  for e in feedparser.parse(r.content).entries[:25]:
+   results.append((cat,url,e))
+  print(cat,url,len(results),flush=True)
+ except Exception as exc: print(cat,str(exc),flush=True)
+ return results
+seen={a['id'] for a in old}; candidates=[]
+with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+ batches=list(pool.map(collect,sources))
+for batch in batches:
+ for cat,url,e in batch:
    key=hashlib.sha256(e.title.encode()).hexdigest()[:20]
    if key in seen: continue
    raw=html.unescape(re.sub('<[^>]+>',' ',e.get('summary',''))).strip() if 'yahoo' in url else ''
    candidates.append(dict(id=key,japanese=e.title,url=e.link,category=cat,source=e.get('source',{}).get('title','Yahoo! Japan' if 'yahoo' in url else 'Google News'),raw=raw[:500],added=now.isoformat(),slot=slot))
    seen.add(key)
- except Exception as exc: print(cat,exc)
 translator=GoogleTranslator(source='ja',target='en'); added=[]
 quota={'Entertainment':4,'Trending':2,'Business':1,'Technology':1,'Culture':2}
 remaining=max(0,10-sum(a.get('slot')==slot for a in old))
@@ -26,8 +39,14 @@ for a in candidates:
  if len(added)>=remaining: break
  if quota[a['category']]<=0: continue
  try:
-  a['title']=translator.translate(a['japanese']); a['summary']=translator.translate(a.pop('raw')) if a['raw'] else ''; a.pop('raw',None); added.append(a); quota[a['category']]-=1; time.sleep(1)
+  a['title']=translator.translate(a['japanese'])
+  if not a['title'] or a['title']==a['japanese']: continue
+  raw=a.pop('raw',''); a['summary']=''
+  if raw:
+   try: a['summary']=translator.translate(raw) or ''
+   except Exception as exc: print('summary translation failed',exc)
+  added.append(a); quota[a['category']]-=1; time.sleep(0.5)
  except Exception as exc: print('translation failed',exc)
 path.write_text(json.dumps(added+old,ensure_ascii=False,indent=2))
 print('Added',len(added))
-if not added and remaining and not old: raise RuntimeError('No translated news available')
+if not added and remaining: print('WARNING: no new translated news; retaining existing feed')
