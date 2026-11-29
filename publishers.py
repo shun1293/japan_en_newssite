@@ -27,7 +27,10 @@ def allowed(page, session):
         return rp.can_fetch(UA,page)
     except requests.RequestException: return False
 def norm(s): return re.sub(r'\s+',' ',s or '').strip()
+COMEDY_PATTERN=r'お笑い|芸人|漫才|コント|落語|バラエティ|バラエティー|Ｍ[－ー-]?１|M[-‐‑–]?1|キングオブコント|R[-‐‑–]?1|ＴＨＥ\s*Ｗ|THE\s*W|水曜日のダウンタウン|ダウンタウン|千鳥|かまいたち|有吉弘行|明石家さんま|ナインティナイン|オードリー|サンドウィッチマン|霜降り明星|さらば青春の光|見取り図|マヂカルラブリー|ラヴィット|アメトーーク|ロンドンハーツ|しゃべくり007|ゴッドタン|イッテQ|月曜から夜ふかし|さんま御殿|テレビ千鳥|相席食堂|有吉の壁|向上委員会|トーク番組|バラエティー番組'
+def comedy(title): return bool(re.search(COMEDY_PATTERN,title or '',re.I))
 def classify(title, default):
+    if comedy(title): return 'Entertainment'
     if re.search(r'AI|ＡＩ|半導体|テクノロジー|ロボット|生成技術|ChatGPT|データセンター',title,re.I): return 'Technology'
     if re.search(r'工芸|陶芸|漆器|茶道|美術|展覧会|クラシック|伝統文化|民藝|デザイン',title): return 'Culture'
     if re.search(r'企業|経営|社長|起業|投資|買収|業界|賃金|年収|ビジネス',title): return 'Business'
@@ -38,6 +41,7 @@ def affinity(title, category):
     if re.search(r'不倫|熱愛|離婚|騒動|炎上|告白|暴露|交際|結婚|反響|話題|SNS|バズ',title,re.I): score+=12
     if re.search(r'工芸|民藝|茶道|美術|クラシック|AI|生成|起業|新事業',title,re.I): score+=10
     if re.search(r'競馬|競輪|ボートレース|パチスロ|競艇|試合結果|プロ野球|ＭＬＢ|MLB|相撲|格闘技|ボクシング|サッカー|選挙|国会|政党|首相',title,re.I): score-=22
+    if comedy(title): score+=65
     return score
 def collect_one(spec):
     name,home,pattern,default,extra=spec
@@ -87,7 +91,7 @@ def collect_one(spec):
                     desc=a.select_one('[class*="description"],[class*="summary"],[class*="excerpt"]')
                     raw=norm(desc.get_text(' ',strip=True))[:300] if desc else ''
                     cat=classify(title,default)
-                    out[url]=dict(japanese=title[:450],url=url,source=name,category=cat,thumbnail=thumb,raw=raw,prominence=round(score,1),featured=featured,rank_score=score+affinity(title,cat))
+                    out[url]=dict(japanese=title[:450],url=url,source=name,category=cat,thumbnail=thumb,raw=raw,prominence=round(score,1),featured=featured,comedy=comedy(title),rank_score=score+affinity(title,cat))
                     if rank>=35: break
                 print(name,page,len(out),'candidates',flush=True)
             except Exception as e: print(name,page,str(e),flush=True)
