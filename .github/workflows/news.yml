@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - '.github/workflows/news.yml'
+      - 'update.py'
+      - 'index.html'
 permissions:
   contents: write
   pages: write
@@ -14,19 +16,27 @@ concurrency: news-update
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install feedparser requests deep-translator
-      - run: python update.py
-      - run: |
+      - name: Install dependencies
+        run: pip install feedparser requests deep-translator
+      - name: Retrieve and translate news
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python -u update.py
+      - name: Save news archive
+        continue-on-error: true
+        run: |
           git config user.name news-bot
           git config user.email news-bot@users.noreply.github.com
           git add news.json
           git diff --cached --quiet || (git commit -m 'Refresh news' && git push)
-      - run: |
+      - name: Prepare website
+        run: |
           mkdir -p site
           cp index.html news.json site/
       - uses: actions/configure-pages@v5
@@ -35,4 +45,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - uses: actions/deploy-pages@v4
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
