@@ -8,10 +8,11 @@
     "prominence": 78.8,
     "featured": true,
     "id": "6acc51daadc0275e0f51",
-    "title": "There's also a cry that 10 million yen has been spent on the flames since the third child of our own nation has been threatened by child abuse.",
-    "summary": "",
+    "title": "LDP proposal to offer ¥10 million for third and subsequent children sparks backlash",
+    "summary": "Critics question whether the proposal would reverse the declining birth rate, while others raise concerns about child welfare.",
     "added": "2026-11-29T10:15:46.508631+09:00",
-    "slot": "2026-11-29-4"
+    "slot": "2026-11-29-4",
+    "summary_type": "headline synopsis"
   },
   {
     "japanese": "「結婚するなら彼女だと決めて」19歳で夫から“猛アタック”、ドラマ主演で高校退学、中森明菜と大人気作に…60歳になった安田成美の「無双時代」",
@@ -22,10 +23,11 @@
     "prominence": 77.6,
     "featured": true,
     "id": "5485053d1b3add304954",
-    "title": "\"If you're going to get married, you're going to have to decide it's her, because you're 19 years old at the age of 19, and you're going to quit high school, you're going to go to middle school, you're going to go to high school, you're going to be very popular.",
-    "summary": "",
+    "title": "Narumi Yasuda turns 60: looking back at her early career and romance",
+    "summary": "The article recalls her rise to fame, her decision to leave high school for a starring role, and her future husband's pursuit of her when she was 19.",
     "added": "2026-11-29T10:15:46.508631+09:00",
-    "slot": "2026-11-29-4"
+    "slot": "2026-11-29-4",
+    "summary_type": "headline synopsis"
   },
   {
     "japanese": "既婚者マチアプのリアル「妻とは数年できていません」「一日中イチャイチャしたい」40代女性記者が登録して見えた“夫たち”の気持ち悪さ…運営は「不倫推奨していない」",
@@ -36,10 +38,11 @@
     "prominence": 77.6,
     "featured": true,
     "id": "e48289b83779a293eb57",
-    "title": "The reality of the married Mattiape's wife, \"I haven't been married for a few years.\" \"I want to flirt with a female reporter all day long.\"",
-    "summary": "",
+    "title": "Inside dating apps for married people: a reporter investigates",
+    "summary": "A female reporter in her forties describes her encounters with married men on an app whose operator says it does not encourage affairs.",
     "added": "2026-11-29T10:15:46.508631+09:00",
-    "slot": "2026-11-29-4"
+    "slot": "2026-11-29-4",
+    "summary_type": "headline synopsis"
   },
   {
     "japanese": "〈34歳・剛力彩芽の現在〉和柄のロングドレスに大胆な肩出し…かつてショートヘアがトレードマークだった人気女優のファッションに反響",
@@ -47,13 +50,14 @@
     "source": "Shueisha Online",
     "category": "Entertainment",
     "thumbnail": "https://shuon.ismcdn.jp/mwimgs/b/9/352m/img_b99582ed6f26b5f4b6988bde895aee9b72426.jpg",
-    "prominence": 74.0,
+    "prominence": 74,
     "featured": true,
     "id": "a2b7ff15c8f4d99058a9",
-    "title": "It's a long dress with a bold face in a long dress of a Japanese cosmonaut, 34-year-old and power-pig, echoing the fashion of a popular actress who once had short hair as a trade mark.",
-    "summary": "",
+    "title": "Ayame Goriki's bold Japanese-patterned dress draws attention",
+    "summary": "The 34-year-old actress, once known for her short hair, attracted attention for an off-the-shoulder look.",
     "added": "2026-11-29T10:15:46.508631+09:00",
-    "slot": "2026-11-29-4"
+    "slot": "2026-11-29-4",
+    "summary_type": "headline synopsis"
   },
   {
     "japanese": "アン・ルイス「愛してる？」「愛してるよ」山口百恵との〝不思議な関係〟を告白 1978年11月",
@@ -64,10 +68,11 @@
     "prominence": 72.8,
     "featured": true,
     "id": "6701ede5ae98de580a5e",
-    "title": "Anne Lewis, \"I love you.\" \"I love you.\" \"I know you're having a strange relationship with Yamaguchi, November 1978.\"",
-    "summary": "",
+    "title": "Ann Lewis recalls her unusual friendship with Momoe Yamaguchi",
+    "summary": "The singer looks back on their relationship and an exchange from November 1978.",
     "added": "2026-11-29T10:15:46.508631+09:00",
-    "slot": "2026-11-29-4"
+    "slot": "2026-11-29-4",
+    "summary_type": "headline synopsis"
   },
   {
     "japanese": "《話題作『月がみている』いよいよ公開》毎熊克哉、小島梨里杏、吉田羊、渡邉直子監督によるインタビュー＆メイキング映像解禁",
@@ -78,10 +83,11 @@
     "prominence": 69.2,
     "featured": true,
     "id": "58ceca0a976d27623c50",
-    "title": "I'm not allowed to interview you again, but I'm not allowed to see you again.",
-    "summary": "",
+    "title": "New film Tsuki ga Miteiru releases cast interviews and behind-the-scenes footage",
+    "summary": "The film's promotional footage features Katsuya Maiguma, Riria Kojima, Yo Yoshida and director Naoko Watanabe.",
     "added": "2026-11-29T10:15:46.508631+09:00",
-    "slot": "2026-11-29-4"
+    "slot": "2026-11-29-4",
+    "summary_type": "headline synopsis"
   },
   {
     "japanese": "フランスで現実味増す“極右”ルペン大統領誕生、デモ拡大や国債不安のEU混乱が「分断」へ進むリスク",
@@ -92,10 +98,11 @@
     "prominence": 78.8,
     "featured": true,
     "id": "2a514c66bcc528eb9617",
-    "title": "It's the risk that the U.S.",
-    "summary": "",
+    "title": "Could a Le Pen presidency deepen divisions in Europe?",
+    "summary": "Diamond Online examines political uncertainty in France and the potential risks of protests and government bond market instability.",
     "added": "2026-11-29T10:15:46.508631+09:00",
-    "slot": "2026-11-29-4"
+    "slot": "2026-11-29-4",
+    "summary_type": "headline synopsis"
   },
   {
     "japanese": "帰国前提の海外駐在が閉ざした扉、シリコンバレーに「日本人創業者」が少ない理由",
@@ -106,10 +113,11 @@
     "prominence": 77.6,
     "featured": true,
     "id": "d4bb9ef91779a721cd62",
-    "title": "Why is there so few Japanese founders in the door, the Cicon Valley, which is closed to overseas consecration?",
-    "summary": "",
+    "title": "Why are there so few Japanese founders in Silicon Valley?",
+    "summary": "The article examines how overseas assignments structured around an eventual return to Japan may have limited entrepreneurial opportunities.",
     "added": "2026-11-29T10:15:46.508631+09:00",
-    "slot": "2026-11-29-4"
+    "slot": "2026-11-29-4",
+    "summary_type": "headline synopsis"
   },
   {
     "japanese": "〈女性向け風俗で情報漏えい騒動〉「偽名登録」でも安心できない？ 家族、彼氏、会社に“絶対バレたくない”利用者たちの不安",
@@ -120,10 +128,11 @@
     "prominence": 72,
     "featured": true,
     "id": "b305041aa69c8759c70a",
-    "title": "Don't you feel safe with the likes and dislikes of women?",
-    "summary": "",
+    "title": "Data leak raises privacy concerns for customers of women-oriented adult services",
+    "summary": "The article discusses customers' fears that their identities could be exposed despite registering under assumed names.",
     "added": "2026-11-29T10:15:46.508631+09:00",
-    "slot": "2026-11-29-4"
+    "slot": "2026-11-29-4",
+    "summary_type": "headline synopsis"
   },
   {
     "japanese": "《話題の映画『月がみている』》フランスの名優が語る「世界の映画を見渡しても、なかなかない大胆さ」～ヴァンサン・ペレーズ インタビュー",
@@ -134,10 +143,11 @@
     "prominence": 71.6,
     "featured": true,
     "id": "41dfb2f53cefdf885c11",
-    "title": "And I'm going to tell you a story about a film called \"The Moon's Day,\" which is about \"The World's Films.\"",
-    "summary": "",
+    "title": "Vincent Perez discusses the boldness of Japanese film Tsuki ga Miteiru",
+    "summary": "The French actor shares his perspective on the film in an interview.",
     "added": "2026-11-29T10:15:46.508631+09:00",
-    "slot": "2026-11-29-4"
+    "slot": "2026-11-29-4",
+    "summary_type": "headline synopsis"
   },
   {
     "id": "1487c6ac4e30ae1a75ee",
